@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management System</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:linear-gradient(to right,#141e30,#243b55);
+            min-height:100vh;
+            padding:30px;
+        }
+
+        h1{
+            text-align:center;
+            color:white;
+            margin-bottom:30px;
+            font-size:40px;
+        }
+
+        .container{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            width:400px;
+            padding:25px;
+            border-radius:20px;
+            box-shadow:0px 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .card h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#243b55;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border-radius:10px;
+            border:1px solid #ccc;
+            font-size:15px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            background:#243b55;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#141e30;
+        }
+
+        p{
+            margin-top:15px;
+            text-align:center;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Employee Management System</h1>
+
+    <div class="container">
+
+
+        <!-- SAVE DEPARTMENT -->
+
+        <div class="card">
+
+            <h2>Save Department</h2>
+
+            <input type="number"
+                   id="deptId"
+                   placeholder="Department ID">
+
+            <input type="text"
+                   id="deptName"
+                   placeholder="Department Name">
+
+            <input type="text"
+                   id="deptLocation"
+                   placeholder="Department Location">
+
+            <button onclick="saveDepartment()">
+                Save Department
+            </button>
+
+            <p id="deptMsg"></p>
+
+        </div>
+
+
+
+        <!-- SAVE EMPLOYEE -->
+
+        <div class="card">
+
+            <h2>Save Employee</h2>
+
+            <input type="number"
+                   id="empId"
+                   placeholder="Employee ID">
+
+            <input type="text"
+                   id="empName"
+                   placeholder="Employee Name">
+
+            <input type="email"
+                   id="empEmail"
+                   placeholder="Employee Email">
+
+            <input type="number"
+                   id="empSalary"
+                   placeholder="Employee Salary">
+
+            <input type="number"
+                   id="empPhone"
+                   placeholder="Employee Phone">
+
+            <input type="text"
+                   id="empAddress"
+                   placeholder="Employee Address">
+
+            <input type="password"
+                   id="empPassword"
+                   placeholder="Employee Password">
+
+            <input type="number"
+                   id="departmentId"
+                   placeholder="Department ID">
+
+            <button onclick="saveEmployee()">
+                Save Employee
+            </button>
+
+            <p id="empMsg"></p>
+
+        </div>
+
+
+
+        <!-- FIND EMPLOYEE -->
+
+        <div class="card">
+
+            <h2>Find Employee</h2>
+
+            <input type="number"
+                   id="findEmpId"
+                   placeholder="Employee ID">
+
+            <button onclick="findEmployee()">
+                Find Employee
+            </button>
+
+            <p id="findResult"></p>
+
+        </div>
+
+
+
+        <!-- UPDATE EMPLOYEE -->
+
+        <div class="card">
+
+            <h2>Update Employee Salary</h2>
+
+            <input type="number"
+                   id="updateEmpId"
+                   placeholder="Employee ID">
+
+            <input type="number"
+                   id="updateSalary"
+                   placeholder="New Salary">
+
+            <button onclick="updateEmployee()">
+                Update Employee
+            </button>
+
+            <p id="updateResult"></p>
+
+        </div>
+
+
+
+        <!-- DELETE EMPLOYEE -->
+
+        <div class="card">
+
+            <h2>Delete Employee</h2>
+
+            <input type="number"
+                   id="deleteEmpId"
+                   placeholder="Employee ID">
+
+            <button onclick="deleteEmployee()">
+                Delete Employee
+            </button>
+
+            <p id="deleteResult"></p>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        //const BASE_URL = "http://localhost:8080";
+        const BASE_URL = "http://192.168.0.122:8080";
+        
+
+        // SAVE DEPARTMENT
+
+        async function saveDepartment()
+        {
+
+            const department = {
+
+                departmentId:
+                    document.getElementById("deptId").value,
+
+                departmentName:
+                    document.getElementById("deptName").value,
+
+                departmentLocation:
+                    document.getElementById("deptLocation").value
+            };
+
+            const response = await fetch(
+                BASE_URL + "/department",
+                {
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+
+                    body:JSON.stringify(department)
+                }
+            );
+
+            if(response.ok)
+            {
+                document.getElementById("deptMsg").innerHTML =
+                    "Department Saved Successfully";
+            }
+            else
+            {
+                document.getElementById("deptMsg").innerHTML =
+                    "Failed To Save Department";
+            }
+        }
+
+
+
+        // SAVE EMPLOYEE
+
+        async function saveEmployee()
+        {
+
+            const departmentId =
+                document.getElementById("departmentId").value;
+
+            const employee = {
+
+                employeeId:
+                    document.getElementById("empId").value,
+
+                employeeName:
+                    document.getElementById("empName").value,
+
+                employeeEmail:
+                    document.getElementById("empEmail").value,
+
+                employeeSalary:
+                    document.getElementById("empSalary").value,
+
+                employeePhone:
+                    document.getElementById("empPhone").value,
+
+                employeeAddress:
+                    document.getElementById("empAddress").value,
+
+                employeePassword:
+                    document.getElementById("empPassword").value
+            };
+
+
+            const response = await fetch(
+                BASE_URL +
+                "/saveemployee?departmentId=" +
+                departmentId,
+
+                {
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+
+                    body:JSON.stringify(employee)
+                }
+            );
+
+            if(response.ok)
+            {
+                document.getElementById("empMsg").innerHTML =
+                    "Employee Saved Successfully";
+            }
+            else
+            {
+                document.getElementById("empMsg").innerHTML =
+                    "Failed To Save Employee";
+            }
+        }
+
+
+
+        // FIND EMPLOYEE
+
+        async function findEmployee()
+        {
+
+            const id =
+                document.getElementById("findEmpId").value;
+
+            const response =
+                await fetch(
+                    BASE_URL +
+                    "/findemployee?id=" +
+                    id
+                );
+
+            if(!response.ok)
+            {
+                document.getElementById("findResult").innerHTML =
+                    "Employee Not Found";
+
+                return;
+            }
+
+            const data =
+                await response.json();
+
+            document.getElementById("findResult").innerHTML =
+
+                "<br><b>ID :</b> " + data.employeeId +
+
+                "<br><b>Name :</b> " + data.employeeName +
+
+                "<br><b>Email :</b> " + data.employeeEmail +
+
+                "<br><b>Salary :</b> " + data.employeeSalary +
+
+                "<br><b>Phone :</b> " + data.employeePhone +
+
+                "<br><b>Address :</b> " + data.employeeAddress;
+        }
+
+
+
+        // UPDATE EMPLOYEE
+
+        async function updateEmployee()
+        {
+
+            const id =
+                document.getElementById("updateEmpId").value;
+
+            const salary =
+                document.getElementById("updateSalary").value;
+
+
+            // GET OLD EMPLOYEE DATA
+
+            const getResponse =
+                await fetch(
+                    BASE_URL +
+                    "/findemployee?id=" +
+                    id
+                );
+
+            if(!getResponse.ok)
+            {
+                document.getElementById("updateResult").innerHTML =
+                    "Employee Not Found";
+
+                return;
+            }
+
+            const employee =
+                await getResponse.json();
+
+
+            // UPDATE SALARY
+
+            employee.employeeSalary = salary;
+
+
+            // UPDATE EMPLOYEE
+
+            const response =
+                await fetch(
+                    BASE_URL +
+                    "/saveemployee?departmentId=" +
+                    employee.department.departmentId,
+
+                    {
+                        method:"POST",
+
+                        headers:{
+                            "Content-Type":"application/json"
+                        },
+
+                        body:JSON.stringify(employee)
+                    }
+                );
+
+
+            if(response.ok)
+            {
+                document.getElementById("updateResult").innerHTML =
+                    "Employee Updated Successfully";
+            }
+            else
+            {
+                document.getElementById("updateResult").innerHTML =
+                    "Update Failed";
+            }
+
+        }
+
+
+
+        // DELETE EMPLOYEE
+
+        async function deleteEmployee()
+        {
+
+            const id =
+                document.getElementById("deleteEmpId").value;
+
+            const response =
+                await fetch(
+                    BASE_URL +
+                    "/deleteemployee?id=" +
+                    id,
+
+                    {
+                        method:"DELETE"
+                    }
+                );
+
+            const data =
+                await response.text();
+
+            document.getElementById("deleteResult").innerHTML =
+                data;
+        }
+
+    </script>
+
+</body>
+
+</html>
